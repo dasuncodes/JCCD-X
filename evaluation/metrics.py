@@ -28,17 +28,29 @@ class DetectionEvaluator:
 
     def evaluate_classification(self, y_true: list[int], y_pred: list[int]):
         """
-        Calculates Standard IR metrics: Precision, Recall, F1.
+        Calculates Standard IR and Robustness metrics.
         Returns a dictionary mapping metric names to values.
         """
         p = precision_score(y_true, y_pred, zero_division=0)
         r = recall_score(y_true, y_pred, zero_division=0)
         f1 = f1_score(y_true, y_pred, zero_division=0)
+        
+        # Calculate robust confusion matrix metrics
         cm = confusion_matrix(y_true, y_pred, labels=[0, 1])
+        tn, fp, fn, tp = cm.ravel() if cm.size == 4 else (0, 0, 0, 0)
+        
+        accuracy = (tp + tn) / (tp + tn + fp + fn) if (tp + tn + fp + fn) > 0 else 0
+        fpr = fp / (fp + tn) if (fp + tn) > 0 else 0
+        fnr = fn / (fn + tp) if (fn + tp) > 0 else 0
+        specificity = tn / (tn + fp) if (tn + fp) > 0 else 0
         
         return {
+            "Accuracy": accuracy,
             "Precision": p,
             "Recall": r,
             "F1-Score": f1,
+            "FPR": fpr,
+            "FNR": fnr,
+            "Specificity": specificity,
             "ConfusionMatrix": cm.tolist()
         }
