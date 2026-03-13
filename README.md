@@ -8,6 +8,25 @@ JCCD-X is a robust, hybrid architecture designed for detecting code clones acros
 3. **Structural Abstraction & Masking**: Maps the raw Java nodes down into 15 logical types (e.g. `Identifier`, `Modifier`, `Keyword`) to prevent false negatives from simple variable renaming.
 4. **Probabilistic Candidate Filtering**: Converts the token abstractions to sequences and runs an $O(N)$ MinHash LSH filter to discard pairs outside a structural overlap threshold (0.7-0.8 Jaccard).
 5. **Hybrid Detection Engine**: Passes exact textual clones to a deterministic LCS matcher, and runs LSH candidates through a 6D-metrics XGBoost classifier.
+6. **Unified Evaluation & Visuals**: Extracts 10+ performance metrics and generates a rich suite of visualizations (ROC/PR curves, confusion matrices, etc.) to diagnose model health.
+
+---
+
+## Performance Metrics & Visualizations
+
+The framework provides a comprehensive evaluation suite to measure detection quality and system scalability.
+
+### Performance Metrics
+- **Primary Classification**: Accuracy, Precision, Recall, F1-Score, False Positive Rate (FPR), False Negative Rate (FNR), and Specificity.
+- **Scalability**: Candidate Reduction Ratio (LSH effectiveness), Execution Time, and Memory Usage.
+- **Robustness**: Kill Rates across various mutation levels (Lexical, Formatting, Structural, Semantic).
+
+### Visualizations
+All diagrams are automatically generated and saved to the `visualizations/` directory:
+- **Classification Performance**: Confusion Matrix, Precision-Recall Curve, ROC Curve.
+- **Comparative Analysis**: F1/Recall/Precision across clone types and baselines.
+- **Scalability**: Execution time vs. repository size, Candidate reduction ratios.
+- **Model Diagnostics**: XGBoost Feature Importance (Levenshtein, Jaro-Winkler, etc.), Ablation study impacts.
 
 ---
 
@@ -35,7 +54,8 @@ The `ablation.py` script serves as the primary driver for the multi-phase pipeli
 1. Loads the processed dataset splits.
 2. Extracts features across training and testing splits.
 3. Automatically trains the XGBoost Classifier using the training data.
-4. Predicts labels on the test set and outputs IR metrics (Precision, Recall, F1, Execution Time) and LSH filtration yield.
+4. Predicts labels on the test set and outputs a comprehensive suite of IR metrics (Precision, Recall, F1, Accuracy, FPR, FNR, Spec, etc.).
+5. Generates high-fidelity diagrams for diagnostics and reporting.
 
 To execute the baseline pipeline (CST Parser + MinHash LSH + XGBoost Depth 32) alongside three ablation study variations, run:
 ```bash
