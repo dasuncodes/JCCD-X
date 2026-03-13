@@ -31,9 +31,13 @@ poetry run python data_processing/dataset_prep.py
 *Expected Output:* The script will generate three files (`train.jsonl`, `val.jsonl`, `test.jsonl`) inside the `dataset/splits` directory containing the appropriately paired and balanced candidate pairs.
 
 ### Step 2: Running the Framework (Ablation Driver)
-The `ablation.py` script serves as the primary driver for the multi-phase pipeline. It connects the Parser, the LSH Filter, and the ML Classifier to process the dataset splits. 
+The `ablation.py` script serves as the primary driver for the multi-phase pipeline. It is fully functional and performs the entire model lifecycle:
+1. Loads the processed dataset splits.
+2. Extracts features across training and testing splits.
+3. Automatically trains the XGBoost Classifier using the training data.
+4. Predicts labels on the test set and outputs IR metrics (Precision, Recall, F1, Execution Time) and LSH filtration yield.
 
-To execute the baseline pipeline (CST Parser + MinHash LSH + XGBoost Depth 32), you would run:
+To execute the baseline pipeline (CST Parser + MinHash LSH + XGBoost Depth 32) alongside three ablation study variations, run:
 ```bash
 poetry run python evaluation/ablation.py
 ```
