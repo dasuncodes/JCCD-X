@@ -1,21 +1,29 @@
 [project]
 name = "jccd-x"
 version = "0.1.0"
-description = "Advanced Hybrid Framework for Scalable Java Code Clone Detection"
+description = "This is a the python implementation of a type 1-3 code clone detection tool focusing academic and education industry."
 authors = [
-    {name = "dasun"}
+    {name = "Dasun Wickramasooriya",email = "dasun.wickramasooriya@gmail.com"}
 ]
-requires-python = "^3.10"
+requires-python = ">=3.14"
 dependencies = [
-    "tree-sitter-java (>=0.23.5,<0.24.0)"
-]
+    "pandas (>=2.0.0)",
+    "tree-sitter (>=0.21.0)",
+    "tree-sitter-java (>=0.21.0)",
+    "tqdm (>=4.65.0)",
+    "datasketch (>=1.6.0)",
+    "numpy (>=1.24.0)",
+    "joblib (>=1.3.0)",
+    "pyyaml (>=6.0)",
+    "scikit-learn (>=1.0.0)",
+    "matplotlib (>=3.5.0)",
+    "rapidfuzz (>=3.14.3,<4.0.0)",
+    "xgboost (>=2.0.0)",
+    "shap (>=0.44.0)",
+    "scipy (>=1.10.0)",
+    "seaborn (>=0.12.0)",
 
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
-
-[dependency-groups]
-dev = [
-    "pytest (>=9.0.2,<10.0.0)"
-]

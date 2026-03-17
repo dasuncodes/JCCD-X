@@ -1,103 +1,84 @@
-# JCCD-X: Advanced Hybrid Framework for Scalable Java Code Clone Detection
+# Code Clone Detection Research
 
-JCCD-X is a robust, hybrid architecture designed for detecting code clones across academic repositories, specifically targeting heavily obfuscated code ("plagiarism-hiding transformations"). It scales efficiently by combining structural abstraction, Locality-Sensitive Hashing (LSH), and XGBoost-based predictive classification.
+Lightweight, reproducible scaffold for research into Java code clone detection.
 
-## Core Phases Outline
-1. **Source Code Preprocessing**: Uses NiCad-style pretty-printing to normalize formatting and remove comments.
-2. **Concrete Syntax Analysis**: Preserves stylistic markers (delimiters, brackets) alongside grammar structure via Tree-sitter ASTs.
-3. **Structural Abstraction & Masking**: Maps the raw Java nodes down into 15 logical types (e.g. `Identifier`, `Modifier`, `Keyword`) to prevent false negatives from simple variable renaming.
-4. **Probabilistic Candidate Filtering**: Converts the token abstractions to sequences and runs an $O(N)$ MinHash LSH filter to discard pairs outside a structural overlap threshold (0.7-0.8 Jaccard).
-5. **Hybrid Detection Engine**: Passes exact textual clones to a deterministic LCS matcher, and runs LSH candidates through a 6D-metrics XGBoost classifier.
-6. **Unified Evaluation & Visuals**: Extracts 10+ performance metrics and generates a rich suite of visualizations (ROC/PR curves, confusion matrices, etc.) to diagnose model health.
+Quick start
 
----
+1. Install Python 3.12 (system, pyenv, or conda).
+2. Install Poetry (optional) or use a virtualenv and pip with `requirements.txt`.
+3. From project root:
+   - `poetry install` (if using Poetry)
+   - or `python3.12 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`
+4. Run `python scripts/test_environment.py` to verify key imports.
 
-## Performance Metrics & Visualizations
+Project layout
 
-The framework provides a comprehensive evaluation suite to measure detection quality and system scalability.
+See generated structure in this repository. This scaffold follows reproducibility best practices: pinned `requirements.txt`, `environment.yml` for conda, and a `pyproject.toml` for Poetry-managed installs.
 
-### Performance Metrics
-- **Primary Classification**: Accuracy, Precision, Recall, F1-Score, False Positive Rate (FPR), False Negative Rate (FNR), and Specificity.
-- **Scalability**: Candidate Reduction Ratio (LSH effectiveness), Execution Time, and Memory Usage.
-- **Robustness**: Kill Rates across various mutation levels (Lexical, Formatting, Structural, Semantic).
+JCCD-X Research Pipeline
 
-### Visualizations
-All diagrams are automatically generated and saved to the `visualizations/` directory:
-- **Classification Performance**: Confusion Matrix, Precision-Recall Curve, ROC Curve.
-- **Comparative Analysis**: F1/Recall/Precision across clone types and baselines.
-- **Scalability**: Execution time vs. repository size, Candidate reduction ratios.
-- **Model Diagnostics**: XGBoost Feature Importance (Levenshtein, Jaro-Winkler, etc.), Ablation study impacts.
+This repository implements a modular, reproducible code clone detection pipeline for research purposes.
 
----
+## Usage
 
-## Getting Started Guide
+1. Install dependencies:
+  poetry install
 
-This guide walks you through the steps to run the JCCD-X pipeline from raw data extraction to classification and evaluation.
+2. Run the full experiment:
+  python run_pipeline.py --experiment full
 
-### Prerequisites
-Ensure you have the required dependencies installed via Poetry.
+## Project Structure
+
+src/jccdx/
+   pipeline/         # Pipeline stages (normalization, CST, etc.)
+   features/         # Feature extraction logic
+   models/           # Model training and registry
+   evaluation/       # Metrics, visualization, runtime, SHAP, stats
+   experiments/      # Experiment orchestration (full, ablation, comparison)
+   utils/            # Utilities (config, logging, dataset, export)
+
+datasets/            # Main datasets
+outputs/             # Models, plots, metrics, experiments
+
+## Methodology
+
+Strictly follows:
+- Source code normalization
+- CST generation (Tree-Sitter)
+- Token abstraction
+- Shingling
+- MinHash
+- LSH candidate reduction
+- Similarity feature extraction
+- ML classification (XGBoost, etc.)
+
+## Experiments
+- Full pipeline
+- Ablation studies
+- Model comparison
+- Runtime analysis
+
+## Outputs
+- Classification metrics
+- Clone detection metrics (Type-1, Type-2, Type-3)
+- Efficiency metrics (candidate reduction, runtime)
+- Visualizations (confusion matrices, ROC, PR, SHAP, ablation, runtime)
+- CSV tables for paper
+
+## Reproducibility
+- All results generated with a single command
+- Modular, clean, and well-documented code
+### Preparing the dataset
+
+1. Place the raw dataset file (CSV/TSV/JSONL) in `data/raw/` (or point to an existing file in `dataset/`).
+2. Run:
+
 ```bash
-poetry install
+poetry run python scripts/prepare_dataset.py \
+  --input data/raw/dataset.csv \
+  --output data/processed/binary_clone_pairs.jsonl
 ```
 
-### Step 1: Dataset Preparation and Hard Negative Mining
-The first step is to process the raw `bigclonebench.jsonl` dataset, apply hard negative mining logic, and split the data into training, validation, and testing sets.
+3. The output will be written to `data/processed/binary_clone_pairs.jsonl`.
 
-Run the preprocessing script:
-```bash
-poetry run python data_processing/dataset_prep.py
-```
-*Expected Output:* The script will generate three files (`train.jsonl`, `val.jsonl`, `test.jsonl`) inside the `dataset/splits` directory containing the appropriately paired and balanced candidate pairs.
-
-### Step 2: Running the Framework (Ablation Driver)
-The `ablation.py` script serves as the primary driver for the multi-phase pipeline. It is fully functional and performs the entire model lifecycle:
-1. Loads the processed dataset splits.
-2. Extracts features across training and testing splits.
-3. Automatically trains the XGBoost Classifier using the training data.
-4. Predicts labels on the test set and outputs a comprehensive suite of IR metrics (Precision, Recall, F1, Accuracy, FPR, FNR, Spec, etc.).
-5. Generates high-fidelity diagrams for diagnostics and reporting.
-
-To execute the baseline pipeline (CST Parser + MinHash LSH + XGBoost Depth 32) alongside three ablation study variations, run:
-```bash
-poetry run python evaluation/ablation.py
-```
-
-### Step 3: Integrating Components Independently
-If you wish to test individual components of the pipeline independently, you can import them into your own Python scripts or Jupyter Notebooks:
-
-#### A. Testing the Parser & Abstraction
-```python
-from parser.cst_parser import get_cst_token_sequence
-from parser.abstraction import abstract_cst
-from parser.normalizer import get_normalized_lines
-
-java_code = "public void foo() { int x = 5; }"
-abstracted_tokens = abstract_cst(java_code)
-print(abstracted_tokens) 
-# Evaluates to 15 standard generalized types like ['Modifier', 'Null', 'Identifier', ...]
-```
-
-#### B. Testing the MinHash LSH
-```python
-from lsh.minhash_lsh import MinHashLSH
-
-lsh = MinHashLSH(num_perm=128, num_bands=16, shingle_size=3)
-sig1 = lsh.compute_signature(abstracted_tokens_1)
-sig2 = lsh.compute_signature(abstracted_tokens_2)
-
-is_candidate = lsh.are_candidates(sig1, sig2)
-```
-
-#### C. Extracting ML Features
-```python
-from ml.features import extract_toma_features
-
-# Extracts 6D vector: Levenshtein Dist, Ratio, Jaro-Winkler, Jaro Sim, Dice, Jaccard
-features = extract_toma_features(abstracted_tokens_1, abstracted_tokens_2)
-```
-
-### Step 4: Running the Test Suite
-To verify the structural integrity of the codebase:
-```bash
-poetry run pytest
-```
+For more detailed setup and verification commands, see the repository instructions.

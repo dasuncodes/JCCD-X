@@ -1,0 +1,185 @@
+# JCCD-X Full Experimental Pipeline Configuration
+# Configuration for running complete experimental evaluation
+
+# =============================================================================
+# DATASET CONFIGURATION
+# =============================================================================
+dataset:
+  # Path to the dataset CSV file
+  path: "data/processed/type3_vs_others.csv"
+
+  # Feature columns (if already computed)
+  feature_columns:
+    - "lev_distance"
+    - "lev_ratio"
+    - "jaro"
+    - "jaro_winkler"
+    - "dice"
+    - "jaccard"
+
+  # Label column
+  label_column: "label"
+
+# =============================================================================
+# K-FOLD CROSS-VALIDATION CONFIGURATION
+# =============================================================================
+kfold:
+  # Number of folds (k=10 recommended for research papers)
+  n_splits: 10
+
+  # Shuffle data before splitting
+  shuffle: true
+
+  # Random seed for reproducibility
+  random_state: 42
+
+# =============================================================================
+# MODELS TO EVALUATE
+# =============================================================================
+models:
+  # Primary model
+  - "xgboost"
+
+  # Baseline models for comparison
+  - "random_forest"
+  - "decision_tree"
+  - "knn"
+  - "adaboost"
+  - "gradient_boosting"
+  - "logistic_regression"
+
+# =============================================================================
+# MODEL HYPERPARAMETERS
+# =============================================================================
+model_params:
+  xgboost:
+    max_depth: 10
+    learning_rate: 0.1
+    n_estimators: 200
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+    n_jobs: -1
+
+  random_forest:
+    n_estimators: 100
+    max_depth: null
+    random_state: 42
+    n_jobs: -1
+
+  decision_tree:
+    max_depth: null
+    random_state: 42
+
+  knn:
+    n_neighbors: 5
+    weights: "distance"
+    n_jobs: -1
+
+  adaboost:
+    n_estimators: 100
+    learning_rate: 1.0
+    random_state: 42
+
+  gradient_boosting:
+    n_estimators: 100
+    max_depth: 5
+    learning_rate: 0.1
+    random_state: 42
+
+  logistic_regression:
+    max_iter: 1000
+    random_state: 42
+
+# =============================================================================
+# ABLATION STUDY CONFIGURATION
+# =============================================================================
+ablation:
+  # Run component ablation (remove CST, LSH, ML, etc.)
+  run_component_ablation: true
+
+  # Run feature ablation (remove one feature at a time)
+  run_feature_ablation: true
+
+  # Run model comparison
+  run_model_comparison: true
+
+  # Number of CV folds for ablation
+  n_splits: 10
+
+# =============================================================================
+# VISUALIZATION CONFIGURATION
+# =============================================================================
+visualization:
+  # Generate all visualizations
+  enabled: true
+
+  # Plot DPI for publication quality
+  dpi: 300
+
+  # Figure size
+  figsize:
+    width: 12
+    height: 8
+
+  # Color palette
+  palette: "tab10"
+
+# =============================================================================
+# OUTPUT CONFIGURATION
+# =============================================================================
+output:
+  # Base output directory
+  base_dir: "results"
+
+  # Subdirectories (auto-created)
+  metrics_dir: "metrics"
+  plots_dir: "plots"
+  ablation_dir: "ablation"
+
+  # File formats
+  save_csv: true
+  save_json: true
+  save_png: true
+
+# =============================================================================
+# PROCESSING CONFIGURATION
+# =============================================================================
+processing:
+  # Number of parallel jobs (-1 for all CPUs)
+  n_jobs: -1
+
+  # Show progress bars
+  verbose: true
+
+  # Memory management
+  batch_size: 10000
+
+# =============================================================================
+# LOGGING CONFIGURATION
+# =============================================================================
+logging:
+  # Logging level (DEBUG, INFO, WARNING, ERROR)
+  level: "INFO"
+
+  # Log file path
+  file: "logs/experiment.log"
+
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# =============================================================================
+# EXPERIMENT FLAGS
+# =============================================================================
+experiments:
+  # Run K-Fold cross-validation
+  run_kfold: true
+
+  # Run ablation study
+  run_ablation: true
+
+  # Generate visualizations
+  run_visualization: true
+
+  # Save detailed results
+  save_results: true

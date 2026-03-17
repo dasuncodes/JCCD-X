@@ -1,0 +1,33 @@
+# JCCD-X Training Configuration
+# Configuration for Type-3 classifier training
+
+# Input/Output
+feature_path: "data/processed/feature_vectors.csv"
+output_dir: "models"
+
+# Model settings
+model_type: "xgboost"       # Options: xgboost, gradient_boosting, random_forest, logistic_regression
+model_name: "type3_detector"
+
+# XGBoost parameters
+model_params:
+  max_depth: 10
+  learning_rate: 0.1
+  n_estimators: 200
+  subsample: 0.8
+  colsample_bytree: 0.8
+  objective: "binary:logistic"
+  eval_metric: "logloss"
+  random_state: 42
+  n_jobs: -1
+
+# Training settings
+test_size: 0.0              # 0.0 means train on full dataset
+random_state: 42
+
+# Cross-validation settings (for crossval command)
+n_splits: 5                 # Number of CV folds
+
+# Logging
+log_level: "INFO"
+log_file: "logs/training.log"

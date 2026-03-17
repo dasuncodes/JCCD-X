@@ -1,0 +1,60 @@
+# JCCD-X Enhanced Experiment Configuration
+# This configuration enables all methodological improvements for IEEE paper
+
+# Dataset settings
+dataset_path: "data/processed/feature_vectors_enhanced.csv"
+
+# K-Fold settings
+kfold: 5
+shuffle: true
+random_state: 42
+
+# Models to evaluate
+models:
+  - xgboost
+  - random_forest
+  - decision_tree
+  - knn
+  - adaboost
+
+# Output directory
+output_dir: "results/experiment_enhanced"
+
+# Experiment flags
+run_kfold: true
+run_ablation: true
+run_visualization: false
+
+# Enhanced features
+tune_hyperparameters: true
+hyperparameter_cv_folds: 5
+
+# Processing
+n_jobs: -1
+verbose: true
+
+# Logging
+log_level: "INFO"
+log_file: "results/experiment_enhanced/experiment.log"
+
+# Model parameters (optional overrides)
+model_params:
+  xgboost:
+    max_depth: 6
+    learning_rate: 0.1
+    n_estimators: 200
+    subsample: 0.8
+    colsample_bytree: 0.8
+  random_forest:
+    n_estimators: 200
+    max_depth: null
+    min_samples_leaf: 1
+  decision_tree:
+    max_depth: null
+    min_samples_leaf: 1
+  knn:
+    n_neighbors: 5
+    weights: "distance"
+  adaboost:
+    n_estimators: 100
+    learning_rate: 1.0

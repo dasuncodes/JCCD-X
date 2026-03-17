@@ -216,3 +216,84 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Ignore raw datasets
+data/raw/
+# ---------------------------
+# Python
+# ---------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ---------------------------
+# Environment
+# ---------------------------
+# Virtual environment
+.venv/
+env/
+venv/
+ENV/
+# Poetry specific
+.poetry/
+
+# ---------------------------
+# Distribution / Packaging
+# ---------------------------
+build/
+dist/
+*.egg-info/
+*.egg
+*.whl
+
+# ---------------------------
+# IDEs / Editors
+# ---------------------------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.ipynb_checkpoints
+
+# ---------------------------
+# Data / Output
+# ---------------------------
+# Large datasets or processed files
+/data/
+# *.csv
+# *.json
+# *.jsonl
+# *.sqlite
+# *.db
+
+# ---------------------------
+# Logs / Temp files
+# ---------------------------
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+*.out
+*.err
+
+# ---------------------------
+# Jupyter / Notebooks
+# ---------------------------
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# ---------------------------
+# Misc
+# ---------------------------
+*.pytest_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.pyre/
+
+
+/data/raw/

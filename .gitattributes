@@ -1,0 +1,2 @@
+# LFS disabled - data files are now gitignored and auto-generated
+# data/processed/* filter=lfs diff=lfs merge=lfs -text

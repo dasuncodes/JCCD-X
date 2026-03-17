@@ -1,0 +1,38 @@
+# JCCD-X Pipeline Configuration
+# Configuration for Type-1/Type-2 clone detection pipeline
+
+# Input/Output
+source_folder: "data/raw/id2sourcecode"
+output_dir: "results/clone_detection"
+
+# Detection settings
+detect_type1: true
+detect_type2: true
+
+# Similarity thresholds
+type1_threshold: 1.0      # Exact match for Type-1
+type2_threshold: 1.0      # Exact match after renaming for Type-2
+
+# MinHash parameters
+minhash_num_perm: 128     # Number of permutation functions
+minhash_k: 5              # Shingle size
+
+# LSH parameters
+lsh_bands: 16             # Number of LSH bands
+lsh_rows: 8               # Rows per band (num_perm / bands)
+lsh_threshold: 0.8        # LSH similarity threshold
+
+# Fragment extraction
+fragment_types:
+  - "method_declaration"
+  - "constructor_declaration"
+
+# Processing
+n_jobs: -1                # -1 means all CPUs
+save_fragments: true
+save_clone_pairs: true
+save_clone_classes: true
+
+# Logging
+log_level: "INFO"
+log_file: "logs/detection.log"

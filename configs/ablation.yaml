@@ -1,0 +1,26 @@
+# JCCD-X Ablation Study Configuration
+# Configuration for ablation experiments
+
+# Input/Output
+feature_path: "data/processed/feature_vectors.csv"
+output_dir: "ablation_results"
+ground_truth_path: null       # Optional: path to ground truth for evaluation
+
+# Cross-validation settings
+n_splits: 5                   # Number of CV folds
+
+# Experiments to run
+run_component_ablation: true  # Remove CST, token abstraction, LSH, ML
+run_feature_ablation: true    # Remove individual features
+run_model_comparison: true    # Compare different classifiers
+
+# Model comparison settings
+models_to_compare:
+  - "xgboost"
+  - "gradient_boosting"
+  - "random_forest"
+  - "logistic_regression"
+
+# Logging
+log_level: "INFO"
+log_file: "logs/ablation.log"

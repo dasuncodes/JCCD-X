@@ -1,0 +1,28 @@
+# JCCD-X Evaluation Configuration
+# Configuration for model evaluation
+
+# Input paths
+model_path: "models/type3_detector.joblib"
+scaler_path: "models/type3_detector_scaler.joblib"
+test_data_path: "data/processed/test_set.csv"
+
+# Output
+output_dir: "evaluation_results"
+
+# Evaluation settings
+compute_metrics:
+  - "precision"
+  - "recall"
+  - "f1_score"
+  - "accuracy"
+  - "roc_auc"
+  - "average_precision"
+
+# Visualization
+plot_roc_curve: true
+plot_pr_curve: true
+plot_confusion_matrix: true
+
+# Logging
+log_level: "INFO"
+log_file: "logs/evaluation.log"
